@@ -20,7 +20,7 @@ function createApp({dbPath=process.env.DB_PATH||'data/coach.sqlite',password=pro
     const key=req.socket.remoteAddress,limit=limits.get(key)||{at:Date.now(),count:0};if(Date.now()-limit.at>60000){limit.at=Date.now();limit.count=0}limits.set(key,limit);if(++limit.count>10)return send(res,429,{error:'Trop de tentatives. Réessaie dans une minute.'});
     const input=await body(req);if(password){const a=crypto.createHash('sha256').update(String(input.password||'')).digest(),b=crypto.createHash('sha256').update(password).digest();if(!crypto.timingSafeEqual(a,b))return send(res,401,{error:'Mot de passe incorrect.'})}
     else if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress))return send(res,403,{error:'Configure APP_PASSWORD pour un accès distant.'});
-    if(!user){token=crypto.randomBytes(32).toString('hex');user=password?'owner':crypto.randomUUID();db.prepare('INSERT OR IGNORE INTO users VALUES (?,?)').run(user,JSON.stringify(C.empty()));db.prepare('INSERT INTO sessions VALUES (?,?)').run(token,user)}
+    if(!user){token=crypto.randomBytes(32).toString('hex');user=crypto.randomUUID();db.prepare('INSERT OR IGNORE INTO users VALUES (?,?)').run(user,JSON.stringify(C.empty()));db.prepare('INSERT INTO sessions VALUES (?,?)').run(token,user)}
     res.setHeader('Set-Cookie',`coach_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000${process.env.COOKIE_SECURE==='1'?'; Secure':''}`);return send(res,200,{ok:true});
    }
    if(!user)return send(res,401,{error:'Connexion requise.'});

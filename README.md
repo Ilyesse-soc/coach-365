@@ -64,7 +64,9 @@ L’export JSON inclut les nouvelles séries et le miroir serveur. L’import re
 
 ## Accès distant
 
-Écoute sur 127.0.0.1 par défaut. Pour un téléphone du réseau local : `HOST=0.0.0.0`, `APP_PASSWORD` fort, puis ouvrir l’adresse IP de l’ordinateur, port 8000. Avec mot de passe, les appareils accèdent au compte propriétaire unique. Sans mot de passe, seuls les clients loopback sont acceptés et les sessions sont isolées.
+Écoute sur 127.0.0.1 par défaut. Pour un téléphone du réseau local : `HOST=0.0.0.0`, `APP_PASSWORD` fort, puis ouvrir l’adresse IP de l’ordinateur, port 8000. Le mot de passe sert de code d’accès au service. Chaque nouveau navigateur reçoit un espace indépendant et vide, même avec un code commun. Un navigateur déjà connecté retrouve ses séances grâce à son cookie privé. Sans mot de passe, seuls les clients loopback sont acceptés. Il n’y a pas de synchronisation entre navigateurs ; conserver une sauvegarde avant de changer de navigateur ou d’effacer ses cookies.
+
+Les nouveaux profils n’ont aucun objectif chiffré, mensuration, niveau, menu ou planning imposé. Les programmes du catalogue sont des propositions génériques choisies explicitement. Les données déjà saisies sont conservées ; les anciennes sessions du propriétaire restent accessibles uniquement avec leur cookie existant et ne sont jamais attribuées à un nouvel utilisateur.
 
 Pour exposer publiquement : HTTPS via proxy et `COOKIE_SECURE=1`. Les fichiers privés et `.env` ne sont pas servis. Cette version ne fournit pas d’inscription multiutilisateur, récupération de mot de passe ou révocation de sessions.
 
@@ -76,7 +78,7 @@ npm.cmd test
 npm.cmd run test:browser
 ```
 
-17 tests Node couvrent les phrases françaises, synonymes, séries variables, corrections, ambiguïtés, doublons, validation, volume, durée, annulation, reprise, sessions, origine des requêtes, persistance SQLite après redémarrage, réponse IA valide sans écriture avant confirmation, compatibilité OVHcloud et erreurs fournisseur.
+19 tests Node couvrent les phrases françaises, synonymes, séries variables, corrections, ambiguïtés, doublons, validation, volume, durée, annulation, reprise, sessions, isolation entre amis avec code commun, profil vierge, préservation des données existantes, origine des requêtes, persistance SQLite après redémarrage, réponse IA valide sans écriture avant confirmation, compatibilité OVHcloud et erreurs fournisseur.
 
 Playwright vérifie conversation → séries → correction → saisie manuelle → rechargement → clôture → progression à 390 et 1 440 px. Un autre parcours vérifie le mode autonome et la préservation des données historiques. Le script utilise Chrome installé à son emplacement Windows courant. Captures dans `tests/preview-*.png`.
 
